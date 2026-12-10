@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut, type User } from "firebase/auth";
+import { useRouter } from "next/navigation";
+import { signInWithPopup, signInWithRedirect } from "firebase/auth";
 import { getFirebaseAuth, googleProvider } from "@/lib/firebase";
+import { useSession } from "@/lib/session";
 
 function GoogleG() {
   return (
@@ -16,27 +18,20 @@ function GoogleG() {
 }
 
 export default function Masuk() {
-  const [user, setUser] = useState<User | null | undefined>(undefined);
+  const router = useRouter();
+  const s = useSession();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
   useEffect(() => {
-    const a = getFirebaseAuth();
-    if (!a) {
-      setUser(null);
-      return;
-    }
-    return onAuthStateChanged(a, setUser);
-  }, []);
+    if (s.status === "in") router.replace("/beranda");
+    if (s.status === "new") router.replace("/daftar");
+  }, [s.status, router]);
 
   async function masuk() {
     setErr("");
-    const a = getFirebaseAuth();
-    if (!a) {
-      setErr("Login Google belum disambungkan. Isi konfigurasi Firebase dulu.");
-      return;
-    }
     setBusy(true);
+    const a = getFirebaseAuth();
     try {
       await signInWithPopup(a, googleProvider());
     } catch (e) {
@@ -45,13 +40,13 @@ export default function Masuk() {
         await signInWithRedirect(a, googleProvider());
         return;
       }
-      if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") {
-        setErr("Gagal masuk dengan Google. Coba lagi.");
-      }
+      if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") setErr("Gagal masuk dengan Google. Coba lagi.");
     } finally {
       setBusy(false);
     }
   }
+
+  const checking = s.status === "loading" || s.status === "in" || s.status === "new";
 
   return (
     <main className="gate">
@@ -64,40 +59,22 @@ export default function Masuk() {
         <h1>Temukan komunitas yang cocok denganmu.</h1>
         <p className="sub">Satu komunitas pada satu waktu. Baca dulu, putuskan mau bertahan sampai kapan.</p>
       </section>
-      {user ? (
-        <div className="stack">
-          <div className="who">
-            {user.photoURL ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" /> : null}
-            <span>
-              <b>{user.displayName ?? "Akun Google"}</b>
-              <span style={{ color: "var(--muted)", fontSize: 14 }}>{user.email}</span>
-            </span>
-          </div>
-          <p className="hint">Berikutnya: lengkapi nama user, sandi, dan usia.</p>
-          <button className="out" onClick={() => signOut(getFirebaseAuth()!)}>
-            Keluar
-          </button>
-        </div>
-      ) : (
-        <div className="stack">
-          <button className="gbtn" onClick={masuk} disabled={busy || user === undefined}>
-            <GoogleG />
-            {busy ? "Membuka Google..." : "Lanjutkan dengan Google"}
-          </button>
-          {err ? <p className="err" role="alert">{err}</p> : null}
-          <div className="or">atau</div>
-          <input className="field" type="email" placeholder="Masukkan email kamu" disabled aria-label="Email, segera tersedia" />
-          <p className="hint">Masuk dengan email segera tersedia. Untuk sekarang pakai Google.</p>
-          <p className="legal">
-            Dengan melanjutkan, kamu menyetujui <Link href="/ketentuan-layanan">Ketentuan Layanan</Link> dan{" "}
-            <Link href="/kebijakan-penggunaan">Kebijakan Penggunaan</Link> noymets, serta menyatakan telah mengetahui{" "}
-            <Link href="/kebijakan-privasi">Kebijakan Privasi</Link>.
-          </p>
-          <p className="credit">
-            Dibuat oleh <a href="https://misyi.my.id">Misyi</a>
-          </p>
-        </div>
-      )}
+      <div className="stack">
+        <button className="gbtn" onClick={masuk} disabled={busy || checking}>
+          <GoogleG />
+          {busy ? "Membuka Google..." : checking ? "Memeriksa akun..." : "Lanjutkan dengan Google"}
+        </button>
+        {s.status === "error" ? <p className="err" role="alert">Tidak bisa memeriksa akunmu. Muat ulang halaman, lalu coba lagi.</p> : null}
+        {err ? <p className="err" role="alert">{err}</p> : null}
+        <p className="legal">
+          Dengan melanjutkan, kamu menyetujui <Link href="/ketentuan-layanan">Ketentuan Layanan</Link> dan{" "}
+          <Link href="/kebijakan-penggunaan">Kebijakan Penggunaan</Link> noymets, serta menyatakan telah mengetahui{" "}
+          <Link href="/kebijakan-privasi">Kebijakan Privasi</Link>.
+        </p>
+        <p className="credit">
+          Dibuat oleh <a href="https://misyi.my.id">Misyi</a>
+        </p>
+      </div>
     </main>
   );
 }

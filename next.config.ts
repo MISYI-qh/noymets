@@ -2,6 +2,13 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   poweredByHeader: false,
+  async rewrites() {
+    return [
+      { source: "/api/:path*", destination: `${process.env.API_ORIGIN ?? "http://localhost:8080"}/v1/:path*` },
+      { source: "/__/auth/:path*", destination: "https://noymets.firebaseapp.com/__/auth/:path*" },
+      { source: "/__/firebase/:path*", destination: "https://noymets.firebaseapp.com/__/firebase/:path*" },
+    ];
+  },
   async headers() {
     return [
       {

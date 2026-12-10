@@ -31,9 +31,8 @@ export const docs: Record<string, Doc> = {
     title: "Kebijakan Privasi",
     intro: "Data apa yang kami kumpulkan, untuk apa, dan hakmu atas data itu.",
     sections: [
-      ["Data yang kami kumpulkan", "Dari akun Google: nama, alamat email, dan foto profil. Dari kamu: nama user, usia, dan sandi. Dari pemakaian: grup dan komunitas yang kamu masuki, riwayat, suka, komentar, serta teks, foto, dan audio yang kamu kirim."],
+      ["Data yang kami kumpulkan", "Dari akun Google: nama, alamat email, dan foto profil. Dari kamu: nama, nama pengguna, usia, dan negara. Dari pemakaian: grup dan komunitas yang kamu masuki, riwayat, suka, komentar, serta teks, foto, dan audio yang kamu kirim."],
       ["Untuk apa", "Untuk membuat dan mengamankan akunmu, menampilkan komunitas yang sesuai minatmu, menjalankan fitur grup, dan mencegah penyalahgunaan."],
-      ["Sandi", "Sandi disimpan dalam bentuk hash, tidak pernah sebagai teks biasa, dan tidak dapat dibaca oleh kami."],
       ["Penyedia layanan", "Kami memakai penyedia infrastruktur seperti Google Firebase untuk login, serta layanan hosting dan basis data untuk menjalankan noymets. Mereka memproses data atas nama kami. Kami tidak menjual datamu."],
       ["Keamanan", "Data dikirim lewat koneksi terenkripsi (HTTPS). Akses ke data dibatasi dan dicatat. Tidak ada sistem yang sepenuhnya kebal, jadi segera beri tahu kami jika menemukan celah."],
       ["Hakmu", "Sesuai Undang-Undang Pelindungan Data Pribadi, kamu berhak mengakses, memperbaiki, dan meminta penghapusan datamu, serta menarik persetujuan. Menghapus akun menghapus datamu, kecuali yang wajib kami simpan menurut hukum."],
