@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Logo from "@/components/Logo";
 import { getFirebaseAuth } from "@/lib/firebase";
 import { useSession } from "@/lib/session";
 import { COUNTRY_CODES, validate, type Errors } from "@/lib/validate";
@@ -17,7 +18,7 @@ export default function Daftar() {
   useEffect(() => {
     if (s.status === "out") router.replace("/");
     if (s.status === "in") router.replace("/beranda");
-    if (s.status === "new" && !seen) {
+    if ((s.status === "new" || s.status === "error") && !seen) {
       setSeen(true);
       setF((x) => ({ ...x, name: s.user?.displayName ?? "" }));
     }
@@ -57,15 +58,14 @@ export default function Daftar() {
     }
   }
 
-  if (s.status !== "new") return <main className="blank" />;
+  if (s.status !== "new" && s.status !== "error") return <main className="stage"><Logo size={150} busy /></main>;
 
   const E = ({ k }: { k: keyof Errors }) => (errs[k] ? <p className="err" role="alert">{errs[k]}</p> : null);
 
   return (
     <main className="gate">
       <div className="top">
-        <img src="/logo.png" alt="" />
-        noymets
+        <Logo size={64} />
       </div>
       <form className="form" onSubmit={kirim} noValidate style={{ marginTop: 28 }}>
         <h1 style={{ fontSize: 32 }}>Lengkapi akunmu.</h1>

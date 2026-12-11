@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signInWithPopup, signInWithRedirect } from "firebase/auth";
+import Logo from "@/components/Logo";
 import { getFirebaseAuth, googleProvider } from "@/lib/firebase";
 import { useSession } from "@/lib/session";
 
@@ -21,60 +21,37 @@ export default function Masuk() {
   const router = useRouter();
   const s = useSession();
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
 
   useEffect(() => {
     if (s.status === "in") router.replace("/beranda");
-    if (s.status === "new") router.replace("/daftar");
+    // Jika server belum bisa dihubungi, lanjut ke daftar supaya alur tetap terlihat.
+    if (s.status === "new" || s.status === "error") router.replace("/daftar");
   }, [s.status, router]);
 
   async function masuk() {
-    setErr("");
     setBusy(true);
     const a = getFirebaseAuth();
     try {
       await signInWithPopup(a, googleProvider());
     } catch (e) {
-      const c = (e as { code?: string }).code;
-      if (c === "auth/popup-blocked") {
+      if ((e as { code?: string }).code === "auth/popup-blocked") {
         await signInWithRedirect(a, googleProvider());
         return;
       }
-      if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") setErr("Gagal masuk dengan Google. Coba lagi.");
     } finally {
       setBusy(false);
     }
   }
 
-  const checking = s.status === "loading" || s.status === "in" || s.status === "new";
+  const checking = s.status !== "out";
 
   return (
-    <main className="gate">
-      <div className="top">
-        <img src="/logo.png" alt="" />
-        noymets
-      </div>
-      <section className="hero">
-        <img className="mark" src="/logo.png" alt="" />
-        <h1>Temukan komunitas yang cocok denganmu.</h1>
-        <p className="sub">Satu komunitas pada satu waktu. Baca dulu, putuskan mau bertahan sampai kapan.</p>
-      </section>
-      <div className="stack">
-        <button className="gbtn" onClick={masuk} disabled={busy || checking}>
-          <GoogleG />
-          {busy ? "Membuka Google..." : checking ? "Memeriksa akun..." : "Lanjutkan dengan Google"}
-        </button>
-        {s.status === "error" ? <p className="err" role="alert">Tidak bisa memeriksa akunmu. Muat ulang halaman, lalu coba lagi.</p> : null}
-        {err ? <p className="err" role="alert">{err}</p> : null}
-        <p className="legal">
-          Dengan melanjutkan, kamu menyetujui <Link href="/ketentuan-layanan">Ketentuan Layanan</Link> dan{" "}
-          <Link href="/kebijakan-penggunaan">Kebijakan Penggunaan</Link> noymets, serta menyatakan telah mengetahui{" "}
-          <Link href="/kebijakan-privasi">Kebijakan Privasi</Link>.
-        </p>
-        <p className="credit">
-          Dibuat oleh <a href="https://misyi.my.id">Misyi</a>
-        </p>
-      </div>
+    <main className="stage">
+      <Logo size={230} busy={busy || checking} />
+      <button className="gbtn" onClick={masuk} disabled={busy || checking}>
+        <GoogleG />
+        Lanjutkan dengan Google
+      </button>
     </main>
   );
 }
