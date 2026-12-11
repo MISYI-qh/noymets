@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/privacy", destination: "/kebijakan-privasi", permanent: true },
+      { source: "/terms", destination: "/ketentuan-layanan", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/api/:path*", destination: `${process.env.API_ORIGIN ?? "http://localhost:8080"}/v1/:path*` },
