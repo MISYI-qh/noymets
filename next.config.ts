@@ -10,7 +10,7 @@ const config: NextConfig = {
   },
   async rewrites() {
     return [
-      { source: "/api/:path*", destination: `${process.env.API_ORIGIN ?? "http://localhost:8080"}/v1/:path*` },
+      { source: "/api/:r(me|daftar|bahasa)", destination: "/api/noy?r=:r" },
       { source: "/__/auth/:path*", destination: "https://noymets.firebaseapp.com/__/auth/:path*" },
       { source: "/__/firebase/:path*", destination: "https://noymets.firebaseapp.com/__/firebase/:path*" },
     ];

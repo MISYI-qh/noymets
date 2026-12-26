@@ -3,16 +3,17 @@ import { use, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Aksi from "@/components/Aksi";
-import { BAHASA } from "@/lib/bahasa";
+import { useBahasa } from "@/lib/bahasa";
 import { useT } from "@/lib/ui";
 import { useSession } from "@/lib/session";
 
 export default function Detail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const b = BAHASA.find((x) => x.id === id);
   const router = useRouter();
   const s = useSession();
   const t = useT();
+  const semua = useBahasa();
+  const b = semua.find((x) => x.id === id);
   const rec = useRef<MediaRecorder | null>(null);
   const [aktif, setAktif] = useState(false);
   const [audio, setAudio] = useState("");

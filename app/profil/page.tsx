@@ -3,12 +3,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Nav from "@/components/Nav";
-import { BAHASA } from "@/lib/bahasa";
+import { useBahasa } from "@/lib/bahasa";
 import { useSession } from "@/lib/session";
 import { daftarId, useT } from "@/lib/ui";
 
 export default function Profil() {
   const t = useT();
+  const semua = useBahasa();
   const s = useSession();
   const router = useRouter();
   const [tab, setTab] = useState<"bahasa" | "suka" | "simpan">("bahasa");
@@ -16,7 +17,7 @@ export default function Profil() {
   useEffect(() => { if (s.status === "out") router.replace("/masuk"); }, [s.status, router]);
   useEffect(() => setIds(tab === "bahasa" ? [] : daftarId(tab)), [tab]);
   if (s.status !== "in") return <main className="wrap"><p>...</p><Nav /></main>;
-  const list = BAHASA.filter((b) => ids.includes(b.id));
+  const list = semua.filter((b) => ids.includes(b.id));
   return (
     <main className="wrap">
       <h1>{s.user?.displayName}</h1>

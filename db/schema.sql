@@ -11,3 +11,13 @@ create table if not exists users (
   constraint users_firebase_uid_key unique (firebase_uid),
   constraint users_username_lower_key unique (username_lower)
 );
+
+alter table users alter column age drop not null;
+alter table users add column if not exists birth_date date;
+create table if not exists languages (
+  id uuid primary key default gen_random_uuid(),
+  owner uuid not null references users(id) on delete cascade,
+  name text not null, kind text not null, summary text not null, creator text not null,
+  born text not null, place text not null, status text not null, reason text not null,
+  created_at timestamptz not null default now()
+);

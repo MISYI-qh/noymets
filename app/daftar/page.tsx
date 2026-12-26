@@ -9,7 +9,7 @@ import { COUNTRY_CODES, validate, type Errors } from "@/lib/validate";
 export default function Daftar() {
   const router = useRouter();
   const s = useSession();
-  const [f, setF] = useState({ name: "", username: "", age: "", country: "ID" });
+  const [f, setF] = useState({ name: "", username: "", birth: "", country: "ID" });
   const [seen, setSeen] = useState(false);
   const [errs, setErrs] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
@@ -35,7 +35,7 @@ export default function Daftar() {
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
     setTop("");
-    const body = { ...f, age: f.age === "" ? NaN : Number(f.age) };
+    const body = f;
     const v = validate(body);
     setErrs(v);
     if (Object.keys(v).length) return;
@@ -81,10 +81,9 @@ export default function Daftar() {
         <p className="note">Dipakai untuk chat dan membuat grup. Harus unik.</p>
         <E k="username" />
 
-        <label className="lbl" htmlFor="age">Usia</label>
-        <input id="age" className="in" type="number" inputMode="numeric" min={13} max={120} value={f.age} onChange={set("age")} aria-invalid={!!errs.age} />
-        <p className="note">Minimal 13 tahun.</p>
-        <E k="age" />
+        <label className="lbl" htmlFor="birth">Tanggal lahir</label>
+        <input id="birth" className="in" type="date" required value={f.birth} onChange={set("birth")} />
+        <p className="note">Hanya kamu yang tahu.</p>
 
         <label className="lbl" htmlFor="country">Negara</label>
         <select id="country" className="in" value={f.country} onChange={set("country")} aria-invalid={!!errs.country}>

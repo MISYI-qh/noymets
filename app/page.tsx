@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { signOut } from "firebase/auth";
 import Nav from "@/components/Nav";
 import { gantiBahasa } from "@/lib/ui";
-import { BAHASA } from "@/lib/bahasa";
+import { useBahasa } from "@/lib/bahasa";
 import { getFirebaseAuth } from "@/lib/firebase";
 import { useT } from "@/lib/ui";
 import { useSession } from "@/lib/session";
@@ -14,6 +14,7 @@ export default function Home() {
   const router = useRouter();
   const s = useSession();
   const t = useT();
+  const semua = useBahasa();
   const [menu, setMenu] = useState(false);
   const masuk = s.status === "in";
   useEffect(() => { if (s.status === "new") router.replace("/daftar"); }, [s.status, router]);
@@ -44,7 +45,7 @@ export default function Home() {
           {masuk && <button onClick={() => signOut(getFirebaseAuth())}>{t("Keluar", "Sign out")}</button>}
         </nav>
       )}
-      {BAHASA.map((b) => (
+      {semua.map((b) => (
         <Link key={b.id} className="card" href={masuk ? `/bahasa/${b.id}` : "/masuk"}>
           <small>{b.jenis} · {b.status}</small>
           <h2>{b.nama}</h2>

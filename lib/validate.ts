@@ -18,8 +18,8 @@ export function validate(f: Record<string, unknown>): Errors {
     e.username = "Hanya huruf, angka, titik, garis bawah, strip, dan satu spasi di antara kata.";
   else if (RESERVED.includes(u.toLowerCase())) e.username = "Nama pengguna ini tidak tersedia.";
 
-  const a = f.age;
-  if (typeof a !== "number" || !Number.isInteger(a) || a < 13 || a > 120) e.age = "Usia minimal 13 tahun.";
+  if (typeof f.birth !== "string" || !f.birth) e.username ??= "Isi tanggal lahir.";
+  if (/\s/.test(u)) e.username = "Nama pengguna tidak boleh ada spasi.";
 
   if (typeof f.country !== "string" || !COUNTRY_CODES.includes(f.country)) e.country = "Pilih negara.";
   return e;

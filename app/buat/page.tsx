@@ -33,6 +33,15 @@ export default function Buat() {
     });
   }
 
+  async function simpan(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const token = await s.user?.getIdToken();
+    const r = await fetch("/api/bahasa", { method: "POST", headers: { authorization: `Bearer ${token}` }, body: JSON.stringify(data) }).catch(() => null);
+    if (r?.ok) router.push("/");
+    else setErr(t("Gagal menyimpan.", "Could not save."));
+  }
+
   async function rekam() {
     if (aktif) return rec.current?.stop();
     setErr("");
@@ -67,7 +76,13 @@ export default function Buat() {
   return (
     <main className="wrap">
       <header className="bar"><Link href="/">{t("Kembali", "Back")}</Link><b>{t("Buat bahasa", "Create a language")}</b><span className="ib" /></header>
-      <p className="note">{t("Masih pratinjau: belum tersimpan.", "Preview only: not saved.")}</p>
+      <p className="note">{t("Logo, isi, dan audio masih pratinjau.", "Logo, content and audio are preview only.")}</p>
+      <form className="form" onSubmit={simpan}>
+        {([["nama", t("Nama bahasa", "Language name"), 60], ["jenis", t("Jenis", "Type"), 30], ["singkat", t("Deskripsi singkat", "Short description"), 200], ["pembuat", t("Pembuat", "Creator"), 100], ["lahir", t("Kapan lahir", "When born"), 60], ["tempat", t("Dibuat di mana", "Where made"), 100], ["status", "Status", 30], ["alasan", t("Kenapa dibuat", "Why made"), 500]] as const).map(([k, l, max]) => (
+          <label key={k} className="lbl">{l}<input className="in" name={k} required maxLength={max} /></label>
+        ))}
+        <button className="pri">{t("Simpan bahasa", "Save language")}</button>
+      </form>
       <label className="lbl">{t("Logo (opsional)", "Logo (optional)")}<input className="file" type="file" accept="image/*" onChange={(e) => pilihLogo(e.target.files?.[0])} /></label>
       {logo && <p className="note"><img className="pp" src={logo.url} alt="Logo" /> {logo.info}</p>}
       <label className="lbl" htmlFor="isi">{t("Isi", "Content")}</label>

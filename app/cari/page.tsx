@@ -2,15 +2,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import { BAHASA } from "@/lib/bahasa";
+import { useBahasa } from "@/lib/bahasa";
 import { useSession } from "@/lib/session";
 import { useT } from "@/lib/ui";
 
 export default function Cari() {
   const t = useT();
+  const semua = useBahasa();
   const s = useSession();
   const [q, setQ] = useState("");
-  const hasil = BAHASA.filter((b) => `${b.nama} ${b.jenis}`.toLowerCase().includes(q.trim().toLowerCase()));
+  const hasil = semua.filter((b) => `${b.nama} ${b.jenis}`.toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <main className="wrap">
       <h1>{t("Cari", "Search")}</h1>
