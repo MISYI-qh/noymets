@@ -1,57 +1,51 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signInWithPopup, signInWithRedirect } from "firebase/auth";
-import Logo from "@/components/Logo";
-import { getFirebaseAuth, googleProvider } from "@/lib/firebase";
+import { signOut } from "firebase/auth";
+import { BAHASA } from "@/lib/bahasa";
+import { getFirebaseAuth } from "@/lib/firebase";
 import { useSession } from "@/lib/session";
 
-function GoogleG() {
-  return (
-    <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
-      <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
-      <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z" />
-      <path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z" />
-      <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
-    </svg>
-  );
-}
-
-export default function Masuk() {
+export default function Home() {
   const router = useRouter();
   const s = useSession();
-  const [busy, setBusy] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const masuk = s.status === "in";
+  useEffect(() => { if (s.status === "new") router.replace("/daftar"); }, [s.status, router]);
 
-  useEffect(() => {
-    if (s.status === "in") router.replace("/beranda");
-    // Jika server belum bisa dihubungi, lanjut ke daftar supaya alur tetap terlihat.
-    if (s.status === "new" || s.status === "error") router.replace("/daftar");
-  }, [s.status, router]);
-
-  async function masuk() {
-    setBusy(true);
-    const a = getFirebaseAuth();
-    try {
-      await signInWithPopup(a, googleProvider());
-    } catch (e) {
-      if ((e as { code?: string }).code === "auth/popup-blocked") {
-        await signInWithRedirect(a, googleProvider());
-        return;
-      }
-    } finally {
-      setBusy(false);
-    }
+  function tema() {
+    const t = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("tema", t); } catch {}
   }
 
-  const checking = s.status !== "out";
-
   return (
-    <main className="stage">
-      <Logo size={230} busy={busy || checking} />
-      <button className="gbtn" onClick={masuk} disabled={busy || checking}>
-        <GoogleG />
-        Lanjutkan dengan Google
-      </button>
+    <main className="wrap">
+      <header className="bar">
+        <button className="ib" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 9h16M4 15h10" /></svg>
+        </button>
+        <b>noymets</b>
+        {masuk ? <span className="ib" /> : <Link href="/masuk">Masuk</Link>}
+      </header>
+      {menu && (
+        <nav className="menu">
+          <button onClick={tema}>Ganti tema gelap / terang</button>
+          <Link href="/kebijakan-privasi">Privasi</Link>
+          <Link href="/kebijakan-penggunaan">Kebijakan</Link>
+          <Link href="/ketentuan-layanan">Ketentuan</Link>
+          {masuk && <button onClick={() => signOut(getFirebaseAuth())}>Keluar</button>}
+        </nav>
+      )}
+      {BAHASA.map((b) => (
+        <Link key={b.id} className="card" href={masuk ? `/bahasa/${b.id}` : "/masuk"}>
+          <small>{b.jenis} · {b.status}</small>
+          <h2>{b.nama}</h2>
+          <p>{b.singkat}</p>
+          <small>{b.tempat} · {b.lahir}</small>
+        </Link>
+      ))}
     </main>
   );
 }

@@ -17,7 +17,7 @@ export default function Daftar() {
 
   useEffect(() => {
     if (s.status === "out") router.replace("/");
-    if (s.status === "in") router.replace("/beranda");
+    if (s.status === "in") router.replace("/");
     if ((s.status === "new" || s.status === "error") && !seen) {
       setSeen(true);
       setF((x) => ({ ...x, name: s.user?.displayName ?? "" }));
@@ -47,7 +47,7 @@ export default function Daftar() {
         headers: { "content-type": "application/json", authorization: `Bearer ${t}` },
         body: JSON.stringify(body),
       });
-      if (r.ok) return router.replace("/beranda");
+      if (r.ok) return router.replace("/");
       const j = (await r.json().catch(() => ({}))) as { errors?: Errors };
       if (j.errors) setErrs(j.errors);
       else setTop("Pendaftaran gagal. Coba lagi sebentar lagi.");

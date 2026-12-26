@@ -9,8 +9,9 @@ type Freq = "daily" | "weekly" | "monthly" | "yearly";
 // Jangan masukkan link postingan atau profil user.
 export const PUBLIC_PAGES: { path: string; priority: number; freq: Freq }[] = [
   { path: "/", priority: 1, freq: "weekly" },
+  { path: "/masuk", priority: 0.5, freq: "yearly" },
   ...slugs.map((s) => ({ path: `/${s}`, priority: 0.3, freq: "yearly" as Freq })),
 ];
 
 // Halaman privat yang tidak boleh diindeks mesin pencari.
-export const PRIVATE_PATHS = ["/api/", "/__/", "/daftar", "/beranda"];
+export const PRIVATE_PATHS = ["/api/", "/__/", "/daftar", "/beranda", "/bahasa/"];
