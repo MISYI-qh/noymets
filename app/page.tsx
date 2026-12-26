@@ -27,7 +27,7 @@ export default function Home() {
           <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 9h16M4 15h10" /></svg>
         </button>
         <b>noymets</b>
-        {masuk ? <span className="ib" /> : <Link href="/masuk">Masuk</Link>}
+        {masuk ? <Link href="/buat">Buat</Link> : <Link href="/masuk">Masuk</Link>}
       </header>
       {menu && (
         <nav className="menu">
