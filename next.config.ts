@@ -10,7 +10,7 @@ const config: NextConfig = {
   },
   async rewrites() {
     return [
-      { source: "/api/:r(me|daftar|bahasa)", destination: "/api/noy?r=:r" },
+      { source: "/api/:r(me|daftar|bahasa|aksi|komen|user|profil|notif|media)", destination: "/api/noy?r=:r" },
       { source: "/__/auth/:path*", destination: "https://noymets.firebaseapp.com/__/auth/:path*" },
       { source: "/__/firebase/:path*", destination: "https://noymets.firebaseapp.com/__/firebase/:path*" },
     ];
@@ -23,7 +23,6 @@ const config: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
           { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=(self)" },
         ],
       },

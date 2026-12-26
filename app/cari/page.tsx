@@ -1,24 +1,26 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import Daftar from "@/components/Kartu";
 import Nav from "@/components/Nav";
-import { useBahasa } from "@/lib/bahasa";
+import { useData, type Kartu } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { useT } from "@/lib/ui";
 
 export default function Cari() {
   const t = useT();
-  const semua = useBahasa();
   const s = useSession();
   const [q, setQ] = useState("");
-  const hasil = semua.filter((b) => `${b.nama} ${b.jenis}`.toLowerCase().includes(q.trim().toLowerCase()));
+  const e = encodeURIComponent(q.trim());
+  const b = useData<Kartu[]>(`bahasa?q=${e}`);
+  const u = useData<{ username: string; name: string }[]>(s.status === "in" && q.trim() ? `user?q=${e}` : null);
   return (
     <main className="wrap">
       <h1>{t("Cari", "Search")}</h1>
-      <input className="in" type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Cari bahasa", "Search languages")} placeholder={t("Cari bahasa", "Search languages")} />
-      <p className="note">{t("Pencarian user menyusul.", "User search is coming.")}</p>
-      {hasil.map((b) => <Link key={b.id} className="card" href={s.status === "in" ? `/bahasa/${b.id}` : "/masuk"}><h2>{b.nama}</h2><p>{b.singkat}</p></Link>)}
-      {!hasil.length && <p>{t("Tidak ditemukan.", "Nothing found.")}</p>}
+      <input className="in" type="search" value={q} onChange={(x) => setQ(x.target.value)} placeholder={t("Cari bahasa atau user", "Search languages or users")} aria-label={t("Cari", "Search")} />
+      <br /><br />
+      {q.trim() && u.data?.map((x) => <Link key={x.username} className="card" href={`/u/${x.username}`}><b>{x.name}</b><p>@{x.username}</p></Link>)}
+      <Daftar list={b.data} tamu={s.status !== "in"} />
       <Nav />
     </main>
   );

@@ -17,4 +17,5 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 webpki-roots = "0.26"
 http-body-util = "0.1"
 jsonwebtoken = "9"
+urlencoding = "2"
 ureq = { version = "2", features = ["json"] }

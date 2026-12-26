@@ -21,3 +21,14 @@ create table if not exists languages (
   born text not null, place text not null, status text not null, reason text not null,
   created_at timestamptz not null default now()
 );
+
+alter table users add column if not exists bio text not null default '';
+create table if not exists media (id uuid primary key default gen_random_uuid(), owner uuid not null references users(id) on delete cascade, mime text not null, data bytea not null);
+alter table users add column if not exists photo uuid references media(id);
+alter table languages add column if not exists content text not null default '';
+alter table languages add column if not exists logo uuid references media(id);
+alter table languages add column if not exists audio jsonb not null default '[]';
+create table if not exists versions (language_id uuid not null references languages(id) on delete cascade, summary text not null, saved_at timestamptz not null default now());
+create table if not exists actions (user_id uuid not null references users(id) on delete cascade, target uuid not null, kind text not null, primary key (user_id, target, kind));
+create table if not exists comments (id uuid primary key default gen_random_uuid(), language_id uuid not null references languages(id) on delete cascade, user_id uuid not null references users(id) on delete cascade, parent uuid references comments(id) on delete cascade, body text not null, created_at timestamptz not null default now());
+create table if not exists notifications (id bigint generated always as identity primary key, user_id uuid not null references users(id) on delete cascade, actor uuid not null references users(id) on delete cascade, kind text not null, link text not null);

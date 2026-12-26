@@ -16,4 +16,4 @@ export const PUBLIC_PAGES: { path: string; priority: number; freq: Freq }[] = [
 ];
 
 // Halaman privat yang tidak boleh diindeks mesin pencari.
-export const PRIVATE_PATHS = ["/api/", "/__/", "/daftar", "/beranda", "/bahasa/", "/buat", "/profil", "/notifikasi"];
+export const PRIVATE_PATHS = ["/api/", "/__/", "/daftar", "/beranda", "/bahasa/", "/komen/", "/u/", "/buat", "/profil", "/notifikasi"];

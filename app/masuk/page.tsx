@@ -21,6 +21,7 @@ export default function Masuk() {
   const router = useRouter();
   const s = useSession();
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
 
   useEffect(() => {
     if (s.status === "in") router.replace("/");
@@ -38,6 +39,7 @@ export default function Masuk() {
         await signInWithRedirect(a, googleProvider());
         return;
       }
+      setErr((e as { code?: string }).code ?? "gagal");
     } finally {
       setBusy(false);
     }
@@ -52,6 +54,7 @@ export default function Masuk() {
         <GoogleG />
         Lanjutkan dengan Google
       </button>
+      {err && <p className="err">Login gagal: {err}</p>}
     </main>
   );
 }
