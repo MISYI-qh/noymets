@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { kompresGambar } from "@/lib/kompres";
+import { useT } from "@/lib/ui";
 import { useSession } from "@/lib/session";
 
 const kb = (n: number) => `${Math.ceil(n / 1024)} KB`;
@@ -10,6 +11,7 @@ const kb = (n: number) => `${Math.ceil(n / 1024)} KB`;
 export default function Buat() {
   const router = useRouter();
   const s = useSession();
+  const t = useT();
   const area = useRef<HTMLTextAreaElement>(null);
   const rec = useRef<MediaRecorder | null>(null);
   const [teks, setTeks] = useState("");
@@ -64,18 +66,18 @@ export default function Buat() {
   if (s.status !== "in") return <main className="wrap"><p>Memuat...</p></main>;
   return (
     <main className="wrap">
-      <header className="bar"><Link href="/">Kembali</Link><b>Buat bahasa</b><span className="ib" /></header>
-      <p className="note">Masih pratinjau: belum tersimpan.</p>
-      <label className="lbl">Logo (opsional)<input className="file" type="file" accept="image/*" onChange={(e) => pilihLogo(e.target.files?.[0])} /></label>
+      <header className="bar"><Link href="/">{t("Kembali", "Back")}</Link><b>{t("Buat bahasa", "Create a language")}</b><span className="ib" /></header>
+      <p className="note">{t("Masih pratinjau: belum tersimpan.", "Preview only: not saved.")}</p>
+      <label className="lbl">{t("Logo (opsional)", "Logo (optional)")}<input className="file" type="file" accept="image/*" onChange={(e) => pilihLogo(e.target.files?.[0])} /></label>
       {logo && <p className="note"><img className="pp" src={logo.url} alt="Logo" /> {logo.info}</p>}
-      <label className="lbl" htmlFor="isi">Isi</label>
+      <label className="lbl" htmlFor="isi">{t("Isi", "Content")}</label>
       <textarea id="isi" ref={area} className="in isi" value={teks} onChange={(e) => setTeks(e.target.value)} />
       <div className="row">
-        <button className="chip" onClick={rekam}>{aktif ? "Berhenti" : "Rekam di posisi kursor"}</button>
-        <label className="chip">Pilih file audio<input hidden type="file" accept="audio/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) sisip(f); e.target.value = ""; }} /></label>
+        <button className="chip" onClick={rekam}>{aktif ? t("Berhenti", "Stop") : t("Rekam di posisi kursor", "Record at cursor")}</button>
+        <label className="chip">{t("Pilih file audio", "Choose audio file")}<input hidden type="file" accept="audio/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) sisip(f); e.target.value = ""; }} /></label>
       </div>
       {err && <p className="err">{err}</p>}
-      <h2>Pratinjau</h2>
+      <h2>{t("Pratinjau", "Preview")}</h2>
       <div className="hasil">
         {teks.split(/(\[audio \d+\])/).map((p, i) => {
           const m = p.match(/^\[audio (\d+)\]$/);

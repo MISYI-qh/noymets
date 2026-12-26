@@ -2,7 +2,9 @@
 import { use, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import Aksi from "@/components/Aksi";
 import { BAHASA } from "@/lib/bahasa";
+import { useT } from "@/lib/ui";
 import { useSession } from "@/lib/session";
 
 export default function Detail({ params }: { params: Promise<{ id: string }> }) {
@@ -10,6 +12,7 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
   const b = BAHASA.find((x) => x.id === id);
   const router = useRouter();
   const s = useSession();
+  const t = useT();
   const rec = useRef<MediaRecorder | null>(null);
   const [aktif, setAktif] = useState(false);
   const [audio, setAudio] = useState("");
@@ -42,17 +45,18 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
   if (!b) return <main className="wrap"><p>Bahasa tidak ditemukan.</p></main>;
   return (
     <main className="wrap">
-      <header className="bar"><Link href="/">Kembali</Link></header>
+      <header className="bar"><Link href="/">{t("Kembali", "Back")}</Link></header>
       <h1>{b.nama}</h1>
+      <Aksi id={b.id} nama={b.nama} />
       <p>{b.singkat}</p>
       <dl className="card">
-        {([["Jenis", b.jenis], ["Pembuat", b.pembuat], ["Lahir", b.lahir], ["Tempat", b.tempat], ["Status", b.status], ["Alasan dibuat", b.alasan]] as const).map(([k, v]) => (
+        {([[t("Jenis", "Type"), b.jenis], [t("Pembuat", "Creator"), b.pembuat], [t("Lahir", "Born"), b.lahir], [t("Tempat", "Place"), b.tempat], ["Status", b.status], [t("Alasan dibuat", "Why it exists"), b.alasan]] as const).map(([k, v]) => (
           <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
         ))}
       </dl>
-      <h2>Pengucapan</h2>
-      <button className="gbtn wide" onClick={rekam}>{aktif ? "Berhenti" : "Rekam (maks 30 detik)"}</button>
-      {audio && <><audio controls src={audio} /><p className="note">Baru pratinjau, belum tersimpan.</p></>}
+      <h2>{t("Pengucapan", "Pronunciation")}</h2>
+      <button className="gbtn wide" onClick={rekam}>{aktif ? t("Berhenti", "Stop") : t("Rekam (maks 30 detik)", "Record (max 30 s)")}</button>
+      {audio && <><audio controls src={audio} /><p className="note">{t("Baru pratinjau, belum tersimpan.", "Preview only, not saved.")}</p></>}
       {err && <p className="err">{err}</p>}
     </main>
   );

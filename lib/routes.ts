@@ -10,8 +10,10 @@ type Freq = "daily" | "weekly" | "monthly" | "yearly";
 export const PUBLIC_PAGES: { path: string; priority: number; freq: Freq }[] = [
   { path: "/", priority: 1, freq: "weekly" },
   { path: "/masuk", priority: 0.5, freq: "yearly" },
+  { path: "/tentang", priority: 0.4, freq: "monthly" },
+  { path: "/cari", priority: 0.5, freq: "weekly" },
   ...slugs.map((s) => ({ path: `/${s}`, priority: 0.3, freq: "yearly" as Freq })),
 ];
 
 // Halaman privat yang tidak boleh diindeks mesin pencari.
-export const PRIVATE_PATHS = ["/api/", "/__/", "/daftar", "/beranda", "/bahasa/", "/buat"];
+export const PRIVATE_PATHS = ["/api/", "/__/", "/daftar", "/beranda", "/bahasa/", "/buat", "/profil", "/notifikasi"];
