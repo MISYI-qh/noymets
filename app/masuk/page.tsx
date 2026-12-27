@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signInWithPopup, signInWithRedirect } from "firebase/auth";
+import Link from "next/link";
 import Logo from "@/components/Logo";
 import { getFirebaseAuth, googleProvider } from "@/lib/firebase";
 import { useT } from "@/lib/ui";
@@ -50,13 +51,24 @@ export default function Masuk() {
   const checking = s.status !== "out";
 
   return (
-    <main className="stage">
-      <Logo size={230} busy={busy || checking} />
+    <main className="masuk">
+      <header><Logo size={44} busy={busy || checking} /><b>noymets</b></header>
+      <section>
+        <ul className="sapa" aria-hidden="true">
+          {[["Halo", "Indonesia"], ["Sugeng rawuh", "Jawa"], ["こんにちは", "日本語"], ["مرحبا", "العربية"], ['println!("hai")', "Rust"]].map(([a, b]) => <li key={b}><span>{a}</span><small>{b}</small></li>)}
+        </ul>
+        <h1>{t("Semua bahasa, satu perpustakaan.", "Every language, one library.")}</h1>
+        <p>{t("Baca asal-usulnya, dengar pengucapannya, atau buat bahasamu sendiri.", "Read where they come from, hear how they sound, or create your own.")}</p>
+      </section>
+      <footer>
       <button className="gbtn" onClick={masuk} disabled={busy || checking}>
         <GoogleG />
         {t("Lanjutkan dengan Google", "Continue with Google")}
       </button>
       {err && <p className="err">{t("Login gagal", "Sign-in failed")}: {err}</p>}
+        <p className="legal">{t("Dengan masuk, kamu menyetujui", "By signing in you agree to the")} <Link href="/ketentuan-layanan">{t("Ketentuan", "Terms")}</Link> {t("dan", "and")} <Link href="/kebijakan-privasi">{t("Privasi", "Privacy Policy")}</Link>.</p>
+        <Link className="intip" href="/">{t("Lihat-lihat dulu", "Look around first")}</Link>
+      </footer>
     </main>
   );
 }

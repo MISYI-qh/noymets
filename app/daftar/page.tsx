@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
 import { getFirebaseAuth } from "@/lib/firebase";
 import { useT } from "@/lib/ui";
+import { PilihNegara, PilihTanggal } from "@/components/Pilih";
 import { useSession } from "@/lib/session";
 import { COUNTRY_CODES, validate, type Errors } from "@/lib/validate";
 
@@ -31,7 +32,7 @@ export default function Daftar() {
     return COUNTRY_CODES.map((c) => ({ c, n: n.of(c) ?? c })).sort((a, b) => a.n.localeCompare(b.n, "id"));
   }, [t]);
 
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setF((x) => ({ ...x, [k]: e.target.value }));
 
   async function kirim(e: React.FormEvent) {
@@ -83,16 +84,12 @@ export default function Daftar() {
         <p className="note">{t("Harus unik, tanpa spasi.", "Must be unique, no spaces.")}</p>
         <E k="username" />
 
-        <label className="lbl" htmlFor="birth">{t("Tanggal lahir", "Date of birth")}</label>
-        <input id="birth" className="in" type="date" required value={f.birth} onChange={set("birth")} />
+        <label className="lbl">{t("Tanggal lahir", "Date of birth")}</label>
+        <PilihTanggal value={f.birth} onChange={(birth) => setF((x) => ({ ...x, birth }))} />
         <p className="note">{t("Hanya kamu yang tahu.", "Only you can see this.")}</p>
 
-        <label className="lbl" htmlFor="country">{t("Negara", "Country")}</label>
-        <select id="country" className="in" value={f.country} onChange={set("country")} aria-invalid={!!errs.country}>
-          {countries.map((c) => (
-            <option key={c.c} value={c.c}>{c.n}</option>
-          ))}
-        </select>
+        <label className="lbl">{t("Negara", "Country")}</label>
+        <PilihNegara value={f.country} list={countries} onChange={(country) => setF((x) => ({ ...x, country }))} />
         <E k="country" />
 
         {top ? <p className="err" role="alert">{top}</p> : null}
