@@ -1,4 +1,6 @@
 "use client";
+import Suara from "@/components/Suara";
+import Ikon from "@/components/Ikon";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Head from "@/components/Head";
@@ -79,10 +81,10 @@ export default function Editor({ awal }: { awal?: Bahasa }) {
         <label className="lbl" htmlFor="isi">{t("Isi", "Content")}</label>
         <textarea id="isi" ref={area} className="in isi" maxLength={20000} value={teks} onChange={(e) => setTeks(e.target.value)} />
         <div className="row">
-          <button type="button" className="chip" onClick={rekam}>{aktif ? t("Berhenti", "Stop") : t("Rekam di posisi kursor", "Record at cursor")}</button>
-          <label className="chip">{t("Pilih file audio", "Choose audio file")}<input hidden type="file" accept="audio/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) sisip(f); e.target.value = ""; }} /></label>
+          <button type="button" className={aktif ? "chip rekam" : "chip"} onClick={rekam}><Ikon n={aktif ? "henti" : "mik"} />{aktif ? t("Berhenti", "Stop") : t("Rekam di posisi kursor", "Record at cursor")}</button>
+          <label className="chip"><Ikon n="berkas" />{t("Pilih file audio", "Choose audio file")}<input hidden type="file" accept="audio/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) sisip(f); e.target.value = ""; }} /></label>
         </div>
-        {audio.map((a, i) => <label key={a} className="lbl">[audio {i + 1}]<audio controls src={media(a)} /></label>)}
+        {audio.map((a, i) => <p key={a}><Suara src={media(a)} label={`audio ${i + 1}`} /></p>)}
         {err && <p className="err">{err}</p>}
         <button className="pri" disabled={sibuk || aktif}>{sibuk ? "..." : t("Simpan bahasa", "Save language")}</button>
       </form>

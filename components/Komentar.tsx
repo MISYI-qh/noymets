@@ -1,4 +1,5 @@
 "use client";
+import Ikon from "@/components/Ikon";
 import { useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
@@ -20,12 +21,12 @@ export default function Komentar({ list, bahasa, parent, selesai }: { list: Kome
         <div key={k.id} className="card">
           <Link href={`/u/${k.username}`}><b>@{k.username}</b></Link>
           <p>{k.isi}</p>
-          <Link href={`/komen/${k.id}`}><small>{k.balasan} {t("balasan", "replies")}</small></Link>
+          <Link href={`/komen/${k.id}`}><small className="balas"><Ikon n="komen" s={16} />{k.balasan} {t("balasan", "replies")}</small></Link>
         </div>
       ))}
       <form className="row" onSubmit={kirim}>
         <input className="in" required maxLength={500} value={isi} onChange={(e) => setIsi(e.target.value)} placeholder={t("Tulis komentar", "Write a comment")} aria-label={t("Tulis komentar", "Write a comment")} />
-        <button className="chip">{t("Kirim", "Send")}</button>
+        <button className="bulat" aria-label={t("Kirim", "Send")}><Ikon n="kirim" /></button>
       </form>
       {err && <p className="err">{err}</p>}
     </>

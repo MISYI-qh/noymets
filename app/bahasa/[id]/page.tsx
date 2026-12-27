@@ -1,4 +1,6 @@
 "use client";
+import Suara from "@/components/Suara";
+import Ikon from "@/components/Ikon";
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -40,7 +42,7 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
       <h1>{b.nama}</h1>
       <p>{b.singkat}</p>
       <Link href={`/u/${b.username}`}><small>@{b.username}</small></Link>
-      {b.milik && <> · <Link href={`/bahasa/${id}/ubah`}>{t("Ubah", "Edit")}</Link></>}
+      {b.milik && <> <Link className="chip" href={`/bahasa/${id}/ubah`}><Ikon n="ubah" s={16} />{t("Ubah", "Edit")}</Link></>}
       <Aksi id={id} nama={b.nama} awal={b.aksi} suka={b.jumlah_suka} berkas={[...b.audio, ...(b.logo ? [b.logo] : [])]} />
       <br />
       <dl className="card">
@@ -50,7 +52,7 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
         {b.isi.split(/(\[audio \d+\])/).map((p, i) => {
           const m = p.match(/^\[audio (\d+)\]$/);
           const src = m && b.audio[Number(m[1]) - 1];
-          return src ? <audio key={i} controls src={media(src)} /> : <span key={i}>{p}</span>;
+          return src ? <Suara key={i} src={media(src)} /> : <span key={i}>{p}</span>;
         })}
       </div>
       {b.riwayat.length > 0 && <details><summary>{t("Riwayat perubahan", "Edit history")}</summary>{b.riwayat.map((r) => <p key={r.waktu}><small>{new Date(r.waktu).toLocaleString()}</small><br />{r.singkat}</p>)}</details>}

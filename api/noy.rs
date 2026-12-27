@@ -60,6 +60,22 @@ async fn daftar_bahasa(c: &Db, syarat: &str, p: P<'_>) -> Result<Value, Error> {
     Ok(v)
 }
 
+/// Log aktivitas di MongoDB. Gagal mencatat tidak menggagalkan permintaan.
+async fn catat(user: &str, aksi: &str) {
+    static MONGO: tokio::sync::OnceCell<mongodb::Client> = tokio::sync::OnceCell::const_new();
+    let kerja = async {
+        let c = MONGO.get_or_try_init(|| async {
+            let uri = std::env::var("MONGODB_URI").map_err(|_| ())?;
+            mongodb::Client::with_uri_str(uri).await.map_err(|_| ())
+        });
+        if let Ok(c) = c.await {
+            let d = mongodb::bson::doc! { "user": user, "aksi": aksi, "waktu": mongodb::bson::DateTime::now() };
+            let _ = c.database("noymets").collection("aktivitas").insert_one(d).await;
+        }
+    };
+    let _ = tokio::time::timeout(std::time::Duration::from_secs(3), kerja).await;
+}
+
 async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
     let qs = req.uri().query().unwrap_or("").to_string();
     let par = |k: &str| {
@@ -118,6 +134,9 @@ async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
     }
     let Some(me) = me else { return reply(403, json!({"error": "belum daftar"})) };
     let me: String = me.get(0);
+    if method == "POST" && route != "media" {
+        catat(&me, &route).await;
+    }
     let salah = || reply(422, json!({"error": "Isian belum lengkap atau terlalu panjang."}));
 
     match (route.as_str(), method.as_str()) {

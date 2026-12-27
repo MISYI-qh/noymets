@@ -1,4 +1,5 @@
 "use client";
+import Ikon from "@/components/Ikon";
 import { useEffect, useState } from "react";
 import { api, media } from "@/lib/api";
 import { useT } from "@/lib/ui";
@@ -28,12 +29,12 @@ export default function Aksi({ id, nama, awal, suka, berkas }: { id: string; nam
   return (
     <div className="row">
       {(Object.keys(IKON) as (keyof typeof IKON)[]).map((k) => (
-        <button key={k} className="chip" aria-pressed={on.includes(k)} onClick={() => ubah(k)}>
+        <button key={k} className={`chip aksi-${k}`} aria-pressed={on.includes(k)} onClick={() => ubah(k)}>
           <svg viewBox="0 0 24 24" width="18" height="18" strokeWidth="1.8" strokeLinejoin="round" fill={on.includes(k) ? (k === "suka" ? "#f0314f" : "currentColor") : "none"} stroke={on.includes(k) && k === "suka" ? "#f0314f" : "currentColor"}><path d={IKON[k]} />{k === "sorot" && on.includes(k) && <path d="M12 6V2.5M7 6.5L4.5 4M17 6.5L19.5 4" fill="none" strokeLinecap="round" />}</svg>
           {label[k]}
         </button>
       ))}
-      <button className="chip" onClick={() => (navigator.share ? navigator.share({ title: nama, url: location.href }) : navigator.clipboard.writeText(location.href)).catch(() => {})}>{t("Bagikan", "Share")}</button>
+      <button className="chip" onClick={() => (navigator.share ? navigator.share({ title: nama, url: location.href }) : navigator.clipboard.writeText(location.href)).catch(() => {})}><Ikon n="bagikan" s={18} />{t("Bagikan", "Share")}</button>
       {err && <p className="err">{err}</p>}
     </div>
   );

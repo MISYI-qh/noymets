@@ -1,4 +1,5 @@
 "use client";
+import Ikon from "@/components/Ikon";
 import { useState } from "react";
 import Link from "next/link";
 import Daftar from "@/components/Kartu";
@@ -17,8 +18,7 @@ export default function Cari() {
   return (
     <main className="wrap">
       <h1>{t("Cari", "Search")}</h1>
-      <input className="in" type="search" value={q} onChange={(x) => setQ(x.target.value)} placeholder={t("Cari bahasa atau user", "Search languages or users")} aria-label={t("Cari", "Search")} />
-      <br /><br />
+      <div className="kotak-cari"><Ikon n="cari" /><input className="in" type="search" value={q} onChange={(x) => setQ(x.target.value)} placeholder={t("Cari bahasa atau user", "Search languages or users")} aria-label={t("Cari", "Search")} /></div>
       {q.trim() && u.data?.map((x) => <Link key={x.username} className="card" href={`/u/${x.username}`}><b>{x.name}</b><p>@{x.username}</p></Link>)}
       <Daftar list={b.data} tamu={s.status !== "in"} />
       <Nav />

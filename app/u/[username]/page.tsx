@@ -55,7 +55,7 @@ export default function Profil({ params }: { params: Promise<{ username: string 
         </details>
       )}
       {pesan && <p className="note">{pesan}</p>}
-      <div className="row">{tabs.map(([k, l]) => <button key={k} className="chip" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
+      <div className="tab">{tabs.map(([k, l]) => <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
       <br />
       <Daftar list={u[tab]} />
       <Nav />

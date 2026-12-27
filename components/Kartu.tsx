@@ -1,12 +1,19 @@
 "use client";
+import Ikon from "@/components/Ikon";
 import Link from "next/link";
 import { media, type Kartu } from "@/lib/api";
 import { useT } from "@/lib/ui";
 
 export default function Daftar({ list, tamu }: { list?: Kartu[]; tamu?: boolean }) {
   const t = useT();
-  if (!list) return <p className="note">...</p>;
-  if (!list.length) return <p className="note">{t("Belum ada bahasa.", "No languages yet.")}</p>;
+  if (!list) return <>{[0, 1, 2].map((i) => <div key={i} className="kerangka" />)}</>;
+  if (!list.length) return (
+    <div className="kosong">
+      <Ikon n="buku" s={38} />
+      <p>{t("Belum ada bahasa.", "No languages yet.")}</p>
+      <Link className="chip" href={tamu ? "/masuk" : "/buat"}><Ikon n="tambah" />{t("Buat bahasa pertama", "Create the first one")}</Link>
+    </div>
+  );
   return (
     <>
       {list.map((b) => (

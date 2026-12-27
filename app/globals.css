@@ -66,3 +66,28 @@ dl.card{margin:0}dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;pa
 @keyframes fl2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6%,8%) scale(.9) rotate(-8deg)}}
 @keyframes appear{from{opacity:0;transform:scale(.86)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chip,.pri,.gbtn,.bulat,.ib,.nav a,.opsi,.tab button{transition:transform .12s ease,background .18s,color .18s,border-color .18s}
+.chip:active,.pri:active,.gbtn:active,.bulat:active,.ib:active,.nav a:active{transform:scale(.94)}
+.chip{font-weight:600;text-decoration:none}.ib:active{background:var(--surface)}
+.aksi-suka[aria-pressed=true]{background:#f0314f1f;border-color:#f0314f66;color:#f0314f}
+.aksi-suka[aria-pressed=true] svg{animation:pop .35s ease}
+.rekam{background:#f0314f;border-color:#f0314f;color:#fff;animation:denyut 1.4s infinite}
+.bulat{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none}
+.balas{display:inline-flex;align-items:center;gap:6px}
+.nav a{display:grid;place-items:center;width:52px;height:46px;padding:0;border-radius:16px}
+.nav a[aria-current]{background:var(--surface)}
+.nav a[href="/buat"]{background:var(--ink);color:var(--bg)}
+.tab{display:flex;border-bottom:1px solid var(--line);margin-top:20px}
+.tab button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:12px 0;color:var(--muted);font-weight:600}
+.tab button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.kotak-cari{position:relative;margin-bottom:12px}.kotak-cari svg{position:absolute;left:16px;top:17px;color:var(--muted)}.kotak-cari .in{padding-left:46px}
+.kosong{display:flex;flex-direction:column;align-items:center;gap:6px;padding:64px 0;color:var(--muted)}.kosong .chip{color:var(--ink)}
+.kerangka{height:104px;margin:12px 0;border-radius:18px;background:var(--surface);animation:napas 1.2s ease-in-out infinite alternate}
+.notif{display:flex;align-items:center;gap:14px}
+.suara{display:inline-flex;align-items:center;gap:10px;vertical-align:middle;margin:4px 2px;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.suara button{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--ink);color:var(--bg)}
+.gelombang{display:flex;align-items:center;gap:2px;height:20px}.gelombang i{width:2px;border-radius:2px;background:var(--ink)}
+.gelombang.main i{animation:ombak .7s ease-in-out infinite alternate}
+@keyframes pop{50%{transform:scale(1.35)}}@keyframes denyut{50%{box-shadow:0 0 0 8px #f0314f33}}
+@keyframes napas{to{opacity:.45}}@keyframes ombak{to{transform:scaleY(.45)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
