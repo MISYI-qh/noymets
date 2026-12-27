@@ -101,7 +101,8 @@ async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
         let username = b["username"].as_str().unwrap_or("");
         let country = b["country"].as_str().unwrap_or("");
         let birth = b["birth"].as_str().unwrap_or("");
-        let ok_user = (3..=30).contains(&username.chars().count()) && username.chars().all(|c| c.is_alphanumeric() || "._-".contains(c));
+        let dipakai = ["admin", "noymets", "misyi", "hulhup", "support", "root", "system", "moderator"].contains(&username.to_lowercase().as_str());
+        let ok_user = !dipakai && (3..=30).contains(&username.chars().count()) && username.chars().all(|c| c.is_alphanumeric() || "._-".contains(c));
         let Some(name) = teks(&b, "name", 50).filter(|_| ok_user && country.len() == 2 && birth.len() == 10) else {
             return reply(422, json!({"errors": {"username": "Nama pengguna 3-30 karakter: huruf, angka, titik, garis bawah, atau strip."}}));
         };

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { signInWithPopup, signInWithRedirect } from "firebase/auth";
 import Logo from "@/components/Logo";
 import { getFirebaseAuth, googleProvider } from "@/lib/firebase";
+import { useT } from "@/lib/ui";
 import { useSession } from "@/lib/session";
 
 function GoogleG() {
@@ -20,6 +21,7 @@ function GoogleG() {
 export default function Masuk() {
   const router = useRouter();
   const s = useSession();
+  const t = useT();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
@@ -52,9 +54,9 @@ export default function Masuk() {
       <Logo size={230} busy={busy || checking} />
       <button className="gbtn" onClick={masuk} disabled={busy || checking}>
         <GoogleG />
-        Lanjutkan dengan Google
+        {t("Lanjutkan dengan Google", "Continue with Google")}
       </button>
-      {err && <p className="err">Login gagal: {err}</p>}
+      {err && <p className="err">{t("Login gagal", "Sign-in failed")}: {err}</p>}
     </main>
   );
 }

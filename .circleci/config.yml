@@ -1,0 +1,11 @@
+version: 2.1
+jobs:
+  web:
+    docker: [{ image: cimg/node:22.12 }]
+    steps: [checkout, { run: npm ci }, { run: npm run build }]
+  api:
+    docker: [{ image: cimg/rust:1.91 }]
+    steps: [checkout, { run: cargo check --locked }]
+workflows:
+  tes:
+    jobs: [web, api]
